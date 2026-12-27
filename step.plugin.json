@@ -1,0 +1,16 @@
+{
+  "id": "tdai-memory",
+  "name": "TDAI Memory for StepCode",
+  "description": "通过 MCP 与 entry hooks 将 StepCode 接入腾讯 TencentDB Agent Memory，提供跨会话记忆召回、对话捕获、L0/L1 检索、会话收尾与审批式自我优化，并支持本地千问 0.6B 嵌入模型。",
+  "version": "0.5.0",
+  "entry": "entry/index.mjs",
+  "skills": ["skills"],
+  "commands": ["commands"],
+  "mcpServers": {
+    "tdai": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "cwd": "."
+    }
+  }
+}

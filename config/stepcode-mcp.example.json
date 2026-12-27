@@ -1,0 +1,15 @@
+{
+  "gatewayUrl": "http://127.0.0.1:8420",
+  "apiKey": "",
+  "timeoutMs": 30000,
+  "hooks": {
+    "enabled": true,
+    "sessionKey": "",
+    "autoReflect": true,
+    "autoApply": true,
+    "recallTimeoutMs": 5000,
+    "captureTimeoutMs": 4000,
+    "shutdownTimeoutMs": 2000,
+    "cooldownMs": 30000
+  }
+}

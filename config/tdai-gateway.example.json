@@ -1,0 +1,56 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8420
+  },
+  "data": {
+    "baseDir": "~/.memory-tencentdb/memory-tdai"
+  },
+  "llm": {
+    "baseUrl": "https://your-llm-endpoint.example/v1",
+    "apiKey": "${TDAI_LLM_API_KEY}",
+    "model": "your-chat-model",
+    "maxTokens": 4096,
+    "timeoutMs": 120000,
+    "disableThinking": false
+  },
+  "memory": {
+    "capture": {
+      "enabled": true,
+      "l0l1RetentionDays": 0
+    },
+    "extraction": {
+      "enabled": true,
+      "enableDedup": true,
+      "maxMemoriesPerSession": 20
+    },
+    "pipeline": {
+      "everyNConversations": 1,
+      "enableWarmup": true,
+      "l1IdleTimeoutSeconds": 600
+    },
+    "recall": {
+      "enabled": true,
+      "strategy": "hybrid",
+      "maxResults": 5,
+      "scoreThreshold": 0.3,
+      "timeoutMs": 5000
+    },
+    "embedding": {
+      "enabled": true,
+      "provider": "openai",
+      "baseUrl": "http://127.0.0.1:8001/v1",
+      "apiKey": "local",
+      "model": "qwen3-embedding-0.6b",
+      "dimensions": 1024,
+      "sendDimensions": false,
+      "timeoutMs": 15000,
+      "recallTimeoutMs": 5000,
+      "captureTimeoutMs": 15000
+    },
+    "bm25": {
+      "enabled": true,
+      "language": "zh"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "gatewayUrl": "http://127.0.0.1:8420",
+  "apiKey": "",
+  "timeoutMs": 30000,
+  "hooks": {
+    "enabled": true,
+    "sessionKey": "",
+    "autoReflect": true,
+    "autoApply": true,
+    "recallTimeoutMs": 5000,
+    "captureTimeoutMs": 4000,
+    "shutdownTimeoutMs": 2000,
+    "cooldownMs": 30000
+  },
+  "autoStart": {
+    "enabled": true,
+    "embedding": {
+      "command": "vllm",
+      "args": [
+        "serve",
+        "D:/models/Qwen3-Embedding-0.6B",
+        "--runner",
+        "pooling",
+        "--served-model-name",
+        "qwen3-embedding-0.6b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8001"
+      ],
+      "healthUrl": "http://127.0.0.1:8001/v1/models",
+      "startupTimeoutMs": 180000
+    },
+    "gateway": {
+      "command": "node",
+      "args": ["--import", "tsx", "src/gateway/server.ts"],
+      "cwd": "~/.memory-tencentdb/TencentDB-Agent-Memory",
+      "healthUrl": "http://127.0.0.1:8420/health",
+      "startupTimeoutMs": 60000,
+      "env": {
+        "TDAI_GATEWAY_CONFIG": "~/.memory-tencentdb/memory-tdai/tdai-gateway.json",
+        "TDAI_GATEWAY_HOST": "127.0.0.1",
+        "TDAI_GATEWAY_PORT": "8420",
+        "TDAI_DATA_DIR": "~/.memory-tencentdb/memory-tdai"
+      }
+    }
+  }
+}
