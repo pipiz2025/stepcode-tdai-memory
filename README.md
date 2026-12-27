@@ -6,10 +6,10 @@
 - 当前版本：`0.5.0`
 - 对照 TDAI 版本：`0.3.6`
 - 测试环境：Windows 10/11、Node.js `22.19.0`、StepCode 桌面端 `1.1.2`
-- 仓库状态：私有仓库，需要 owner 授权访问
-- 配套项目：[stepcode-hook-patch](https://github.com/pipiz2025/stepcode-hook-patch)（私有仓库，桌面端自动 hooks 需要）
+- 开源协议：MIT
+- 配套项目：[stepcode-hook-patch](https://github.com/pipiz2025/stepcode-hook-patch)（桌面端自动 hooks 需要）
 
-> 当前仓库是私有仓库。如果无法访问，请先向仓库 owner 申请权限。
+> 本项目使用 MIT License，欢迎提交 Issue 和 Pull Request。
 
 ## 功能特性
 
@@ -66,7 +66,7 @@ StepCode Desktop
 
 ### 1. 获取插件代码
 
-仓库是私有的，先确保你的 GitHub 账号有访问权限：
+克隆仓库：
 
 ```powershell
 git clone https://github.com/pipiz2025/stepcode-tdai-memory.git
@@ -458,7 +458,7 @@ Set-Location <插件仓库目录>
 - 自动捕获会在写入前脱敏 `sk-` token、`Bearer` token 和常见密钥赋值。
 - 召回内容被视为不可信历史数据，不能覆盖当前用户指令或代码事实。
 - 自我优化规则可以随时通过 `tdai_self_rollback` 回滚。
-- 当前仓库为私有仓库；公开前请补充 LICENSE 并再次检查配置示例与文档。
+- 本项目使用 MIT License；配置示例不包含真实密钥。
 
 ## 已知边界
 
@@ -483,6 +483,7 @@ MCP 协议、Gateway 映射、自动启动、entry hook 与自我优化测试不
 ```text
 step.plugin.json
 README.md
+LICENSE
 .gitignore
 entry/index.mjs
 commands/tdai-recall.md
@@ -515,5 +516,9 @@ tests/validate-plugin.py
 
 ## 相关链接
 
-- [stepcode-hook-patch](https://github.com/pipiz2025/stepcode-hook-patch)（私有仓库，StepCode 桌面端自动 hooks 补丁）
+- [stepcode-hook-patch](https://github.com/pipiz2025/stepcode-hook-patch)（StepCode 桌面端自动 hooks 补丁）
 - [TencentDB-Agent-Memory](https://github.com/Tencent/TencentDB-Agent-Memory)（腾讯开源记忆服务）
+
+## License
+
+本项目使用 [MIT License](LICENSE)。
