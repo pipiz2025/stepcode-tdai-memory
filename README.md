@@ -69,8 +69,8 @@ StepCode Desktop
 仓库是私有的，先确保你的 GitHub 账号有访问权限：
 
 ```powershell
-git clone https://github.com/pipiz2025/step-tdai-memory.git
-Set-Location step-tdai-memory
+git clone https://github.com/pipiz2025/stepcode-tdai-memory.git
+Set-Location stepcode-tdai-memory
 ```
 
 也可以从仓库的 **Releases** 页面下载 `tdai-memory-0.5.0.zip` 直接安装插件。
